@@ -26,8 +26,8 @@ img {
 /* NAVBAR START */
 .navbar {
   padding: 20px 80px;
-  background-color: #EFF9FF; /* Tambahkan background supaya menu mobile tidak tembus */
-  position: relative; /* Penting untuk posisi absolute menu mobile */
+  background-color: #EFF9FF; 
+  position: relative; 
 }
 
 .container {
@@ -47,7 +47,7 @@ img {
 .logo-img {
   width: 110.67px;
   height: 48px;
-  object-fit: contain; /* Pastikan logo tidak terdistorsi */
+  object-fit: contain; 
 }
 
 .teks-sebelah-logo {
@@ -58,7 +58,7 @@ img {
   letter-spacing: 0.3px;
   padding-left: 18px;
   border-left: 1px solid #e0e3eb;
-  white-space: nowrap; /* Mencegah teks turun ke bawah */
+  white-space: nowrap; 
 }
 
 .nav-right {
@@ -96,28 +96,26 @@ img {
   color: white;
 }
 
-/* Hamburger Icon - Default hidden di desktop */
+
 .hamburger {
   display: none;
   font-size: 24px;
   cursor: pointer;
   padding: 5px;
-  user-select: none; /* Mencegah teks terseleksi saat diklik */
+  user-select: none; 
 }
-
-/* ==================== */
 /* RESPONSIVE MOBILE & TABLET */
-/* ==================== */
+
 @media (max-width: 768px) {
   .navbar {
     padding: 20px;
   }
   
-  /* Sembunyikan menu navigasi di mobile (akan muncul saat hamburger diklik) */
+ 
   .nav-right {
-    display: none; /* Sembunyikan default */
+    display: none; 
     position: absolute;
-    top: 100%; /* Posisi tepat di bawah navbar */
+    top: 100%; 
     left: 0;
     right: 0;
     background: white;
@@ -126,35 +124,34 @@ img {
     align-items: center;
     padding: 20px 0;
     gap: 20px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Bayangan saat dropdown */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
     border-top: 1px solid #e0e3eb;
-    z-index: 1000; /* Pastikan di atas konten lain */
+    z-index: 1000;
   }
   
-  /* Class untuk menampilkan menu saat hamburger diklik */
+ 
   .nav-right.active {
     display: flex;
   }
-  
-  /* Tampilkan hamburger di mobile */
+
   .hamburger {
     display: block;
   }
   
-  /* Penyesuaian tombol Create Account di menu mobile */
+ 
   .nav-right .create-account {
-    width: 80%; /* Lebar penuh di mobile */
+    width: 80%; 
     text-align: center;
     margin-top: 10px;
   }
   
-  /* Logo lebih kecil di mobile jika perlu */
+  
   .logo-img {
     width: 90px;
     height: auto;
   }
   
-  /* Teks SERVICE PROVIDER disembunyikan di layar sangat kecil (opsional) */
+  
   @media (max-width: 480px) {
     .teks-sebelah-logo {
       font-size: 12px;
@@ -218,22 +215,47 @@ img {
 }
 .features-list {
   display: flex;
-  flex-direction: row;
-  justify-content: center;
-  gap: 32px;
-  margin-top: 40px;
-  margin-bottom: 20px; /* ← turunkan dari 40px */
-  flex-wrap: wrap;
+  flex-direction: row; 
+  align-items: center;
+  justify-content: center; 
+  gap: 24px; 
+  margin: 40px auto 50px;
+  flex-wrap: wrap; 
 }
+
+/* --- ITEM FITUR --- */
 .feature-item {
-  font-size: 16px;
-  color: #333;
-  white-space: normal;
+  display: flex;
+  align-items: center; 
+  gap: 20px;
+  width: auto; 
 }
+
+/* --- ICON --- */
 .feature-item i {
-  color: #66c1ee;
+  color: #66C1EE;
+  font-size: 20px; 
+  flex-shrink: 0;
+}
+
+/* --- TEKS --- */
+.feature-item span {
   font-size: 16px;
-  margin-right: 16px;
+  color: #162238;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap; 
+}
+@media (max-width: 768px) {
+  .features-list {
+    flex-direction: column; 
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .feature-item {
+    width: 100%;
+  }
 }
 .btn-get-started {
   background-color: #162238;
@@ -258,7 +280,7 @@ img {
 .dashboard-wrapper {
   width: 100%;
   text-align: center;
-  margin-top: 20px; /* ← pake margin-top negatif, bukan top */
+  margin-top: 20px; 
   padding: 0;
   position: relative;
   z-index: 1;
@@ -324,7 +346,7 @@ img {
   gap: 8px;
   padding: 16px 24px;
   border-radius: 16px;
-  border: 2px solid transparent; /* biar ukuran gak loncat pas aktif */
+  border: 2px solid transparent; 
   background: transparent;
   font-size: 20px;
   font-weight: 600;
@@ -414,14 +436,14 @@ img {
 }
 
 .tab-pane {
-  display: none; /* semua konten disembunyikan */
+  display: none; 
 }
 
 .tab-pane.active-pane {
-  display: block; /* hanya yang aktif yang muncul */
+  display: block; 
 }
 
-/* ================== MOBILE TAB HEADER ================== */
+/*  MOBILE TAB HEADER */
 .mobile-tab-header {
   display: none;                   
   justify-content: space-between;
@@ -439,7 +461,6 @@ img {
   font-weight: 600;
 }
 
-/* ================== UBAH WARNA DI SINI ================== */
 .mobile-active-tab span {
   color: #66C1EE;           
   font-size: 18px;
@@ -448,10 +469,9 @@ img {
 .mobile-active-tab svg {
   width: 24px;
   height: 24px;
-  color:  #66C1EE;          /* ← WARNA ICON */
+  color:  #66C1EE;         
   transition: all 0.3s ease;
 }
-/* ===================================================== */
 
 .tab-arrows {
   display: flex;
@@ -477,11 +497,10 @@ img {
   object-fit: contain;
 }
 
-.arrow-btn.prev { background: #162238; }
-.arrow-btn.next { background: #1e2a44; }
-.arrow-btn.next img { filter: brightness(0) invert(1); }
+.arrow-btn.prev { background: #e2e8f0; }
+.arrow-btn.next { background: #162238; }
 
-/* ================== HANYA UNTUK HP ================== */
+/* HANYA UNTUK HP  */
 @media (max-width: 768px) {
   .tabs {
     display: none !important;
@@ -499,6 +518,8 @@ img {
   .content-text h3 {
     font-size: 28px;
     line-height: 36px;
+    max-width: 335px;
+    width: 100%;
   }
 
   .content-text .desc {
@@ -605,7 +626,7 @@ img {
   letter-spacing: -0.02em;
 }
 
-/* ========== RESPONSIVE ========== */
+/*  RESPONSIVE  */
 
 /* Tablet */
 @media (max-width: 1100px) {
@@ -620,14 +641,13 @@ img {
   }
 }
 
-/* HP - INI YANG DIPERBAIKI */
 @media (max-width: 768px) {
   .section-3 {
     padding: 40px 20px;
   }
 
   .services-grid {
-    grid-template-columns: repeat(2, 1fr); /* tetap 2 kolom */
+    grid-template-columns: repeat(2, 1fr); 
     gap: 16px;
   }
 
@@ -681,33 +701,32 @@ img {
 /* SECTION 3 END */
 
 /* SECTION 4 START */
-
 .section-4 {
   background-color: #eaf9f5;
-  padding: 100px 0; /* Padding vertikal besar, horizontal 0 karena akan diatur container */
+  padding: 100px 0;
   width: 100%;
-  position: relative;
 }
 
 .container-section4 {
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between; /* Teks kiri, Gambar kanan */
+  justify-content: space-between;
   gap: 60px;
   max-width: 1440px;
-  margin: 0 auto; /* Center container */
-  padding: 0 140px; /* Padding horizontal di sini, bukan di section */
+  margin: 0 auto;
+  padding: 0 140px;
   width: 100%;
 }
 
-/* TEKS BAGIAN KIRI */
+.container-section4 img {
+  justify-content: right;
+}
+
 .teks-section-4 {
-  flex: 1 1 500px; /* Fleksibel, tapi dasarnya 500px */
-  max-width: 600px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  flex: 0 0 auto;
+  max-width: 480px;
+  width: 100%;
 }
 
 .marketplace-badge {
@@ -750,26 +769,30 @@ img {
   font-size: 20px;
 }
 
-/* GAMBAR BAGIAN KANAN */
+/* IMAGE SECTION 4  */
 .img-section-4 {
-  flex: 0 1 650px; /* Tidak menyusut lebih kecil dari konten, tapi bisa grow sedikit */
+  flex: 0 0 auto;
   display: flex;
-  justify-content: flex-end; /* Dorong gambar ke kanan dalam div ini */
+  justify-content: center;
   align-items: center;
+  max-width: 620px;
+  width: 100%;
 }
 
 .img-section-4 img {
   width: 100%;
-  max-width: 650px; /* Maksimal ukuran gambar */
-  height: auto;
-  border-radius: 12px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  max-width: 580px;           
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
   display: block;
+  margin: 0 auto;
 }
 
-/* ============================================
-   RESPONSIVE - TABLET (1024px ke bawah)
-   ============================================ */
+
+.img-section-4 img.no-shadow {
+  box-shadow: none;
+}
+
 @media (max-width: 1024px) {
   .container-section4 {
     padding: 0 60px;
@@ -785,10 +808,6 @@ img {
   }
 }
 
-/* ============================================
-   RESPONSIVE - MOBILE (768px ke bawah)
-   SEMUA RATA TENGAH
-   ============================================ */
 @media (max-width: 768px) {
   .section-4 {
     padding: 60px 0;
@@ -823,6 +842,7 @@ img {
     letter-spacing: 0.3em;
     color: #66c1ee;
     text-transform: uppercase;
+    margin-top: -130px;
   }
 
   /* HEADING */
@@ -853,15 +873,12 @@ img {
     max-width: 100%;
     margin: 0;
   }
-
-  /* CHECKLIST - DIBUAT RATA TENGAH */
   .business-list {
     width: 100%;
-    max-width: 340px;           /* Sesuai desain sebelumnya */
+    max-width: 340px;           
     display: flex;
     align-items: center;
-    justify-content: center;    /* <--- INI YANG DIPERBAIKI */
-    gap: 10px;
+    justify-content: center;   
     font-size: 16px;
     font-weight: 500;
     color: #162238;
@@ -885,6 +902,9 @@ img {
     width: 100%;
     display: flex;
     justify-content: center;
+    margin-bottom: 30px;
+    margin-top: -120px;
+    transform: translateX(-13px);
   }
   
   .img-section-4 img {
@@ -893,16 +913,15 @@ img {
     border-radius: 8px;
   }
 }
-/* HP SANGAT KECIL (480px ke bawah) */
+
 @media (max-width: 480px) {
   .teks-section-4 h2 {
-    font-size: 28px; /* Sedikit lebih kecil jika 32px terlalu besar di HP sempit */
+    font-size: 28px; 
     line-height: 36px;
   }
   
   .business-list {
-    max-width: 100%; /* Full width di HP sangat kecil agar tidak terlalu sempit */
-    font-size: 15px;
+    max-width: 100%; 
   }
 }
 
@@ -1018,9 +1037,7 @@ img {
   line-height: 1.55;
 }
 
-/* =========================
-   VISUAL CARD 1
-========================= */
+/*VISUAL CARD 1*/
 .visual-payment .mini-card {
   position: absolute;
   border-radius: 18px;
@@ -1129,9 +1146,7 @@ img {
   transform: rotate(-18deg);
 }
 
-/* =========================
-   VISUAL CARD 2
-========================= */
+/* VISUAL CARD 2 */
 .visual-marketing .msg-card {
   position: absolute;
   left: 36px;
@@ -1367,11 +1382,8 @@ img {
   }
 }
 
-/* ================================
-   SECTION 7 - HERO + FOOTER
-   ================================ */
+/* SECTION 7 - HERO + FOOTER*/
 
-/* Background dibagi 2 warna */
 .hero-area {
   position: relative;
   padding: 0 20px;
@@ -1418,7 +1430,6 @@ img {
   max-width: 480px;
 }
 
-/* Scribble (garis coret di atas judul) */
 .hero-scribble {
   display: block;
   width: 40px;
@@ -1431,7 +1442,7 @@ img {
 
 /* BUTTON + PANAH */
 .hero-action {
-  margin-top: 64px; /* <-- INI KUNCINYA: tombol lebih turun */
+  margin-top: 64px; 
   display: flex;
   align-items: center;
   gap: 36px;
@@ -1464,7 +1475,7 @@ img {
   display: block;
 }
 
-/* GAMBAR HP - DESKTOP (absolute di kanan bawah) */
+
 .hero-image {
   position: absolute;
   right: 0;
@@ -1481,9 +1492,7 @@ img {
   display: block;
 }
 
-/* ================================
-   BOTTOM AREA (Logo + Footer)
-   ================================ */
+/* BOTTOM AREA (Logo + Footer) */
 .bottom-area {
   background: #eff9ff;
   text-align: center;
@@ -1564,16 +1573,14 @@ img {
   text-decoration: underline;
 }
 
-/* ================================
-   RESPONSIVE - HP (≤768px)
-   ================================ */
+/* RESPONSIVE - HP (≤768px)*/
 @media (max-width: 768px) {
   .hero-area {
     padding-bottom: 80px;
   }
 
   .hero-card {
-    flex-direction: column; /* SUSUN KE BAWAH */
+    flex-direction: column; 
     align-items: center;
     text-align: center;
     padding: 48px 24px 0;
@@ -1582,7 +1589,7 @@ img {
   }
 
   .hero-scribble {
-    display: none; /* Hilangkan coretan di HP */
+    display: none; 
   }
 
   .hero-text h1 {
@@ -1591,7 +1598,6 @@ img {
     max-width: 100%;
   }
 
-  /* Tombol + Panah jadi ke bawah */
   .hero-action {
     flex-direction: column;
     align-items: center;
@@ -1601,12 +1607,11 @@ img {
 
   .hero-arrow {
     width: 110px;
-    margin-left: 60px; /* Geser panah ke kanan biar kayak mockup */
+    margin-left: 60px; 
   }
 
-  /* GAMBAR HP - sekarang TIDAK absolute, jadi ikut flow normal */
   .hero-image {
-    position: static; /* <-- INI PENTING! */
+    position: static; 
     width: 100%;
     max-width: 351px;
     margin: 32px auto 0;
@@ -1615,11 +1620,10 @@ img {
 
   .hero-image img {
     width: 100%;
-    transform: none !important; /* Hapus transform aneh */
+    transform: none !important; 
     margin: 0;
   }
 
-  /* Footer jadi kolom di HP */
   .footer-bar {
     flex-direction: column;
     gap: 12px;
