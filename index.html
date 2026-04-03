@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kyue - Booking Software</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- font dari google -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- font awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <!-- SCRIPT UNTUK TAB NAVIGATION SECTION 2 -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const tabs = document.querySelectorAll(".tab");
+      const panes = document.querySelectorAll(".tab-pane");
+      const mobileActiveTab = document.getElementById("mobileActiveTab");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      let currentIndex = 0;
+
+      function activateTab(index) {
+        currentIndex = index;
+
+        // Reset semua
+        tabs.forEach((t) => t.classList.remove("active"));
+        panes.forEach((p) => p.classList.remove("active-pane"));
+
+        // Aktifkan yang baru
+        tabs[index].classList.add("active");
+        panes[index].classList.add("active-pane");
+
+        updateMobileTabDisplay(tabs[index]);
+      }
+
+      function updateMobileTabDisplay(activeTab) {
+        const svg = activeTab.querySelector("svg").outerHTML;
+        const text = activeTab.textContent
+          .trim()
+          .replace(/[\n\r]+/g, "")
+          .trim();
+
+        mobileActiveTab.innerHTML = `${svg}<span>${text}</span>`;
+      }
+
+      // Click pada tab (bekerja di desktop juga)
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => activateTab(i));
+      });
+
+      // Arrow Buttons
+      prevBtn.addEventListener("click", () => {
+        let prev = currentIndex - 1;
+        if (prev < 0) prev = tabs.length - 1;
+        activateTab(prev);
+      });
+
+      nextBtn.addEventListener("click", () => {
+        let next = currentIndex + 1;
+        if (next >= tabs.length) next = 0;
+        activateTab(next);
+      });
+
+      // Inisialisasi
+      activateTab(0);
+    });
+  </script>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <div class="nav-left">
+          <img src="assets/images/Logo.png" alt="Kyue Logo" class="logo-img" />
+          <span class="teks-sebelah-logo">SERVICE PROVIDER</span>
+        </div>
+
+        <div class="nav-right" id="navLinks">
+          <a href="#" class="nav-link">Login</a>
+          <a href="#" class="nav-link create-account">Create Account</a>
+        </div>
+
+        <div class="hamburger" id="hamburger">☰</div>
+      </div>
+    </nav>
+    <!-- NAVBAR END -->
+
+    <section class="section-1">
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-tagline">FOR BEAUTY, WELLNESS & FITNESS</span>
+          <h1 class="hero-title">
+            Free <span class="booking-highlight">Booking</span> Software
+          </h1>
+
+          <div class="features-list">
+            <div class="feature-item">
+              <i class="fas fa-check-circle"></i>
+              <span>UK Based Support</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-check-circle"></i>
+              <span>24/7 Online Bookings</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-check-circle"></i>
+              <span>No Card Details Required</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-check-circle"></i>
+              <span>No Installation Necessary</span>
+            </div>
+          </div>
+
+          <button class="btn-get-started">Get Started</button>
+
+          <div class="dashboard-wrapper">
+            <img
+              class="dashboard-img"
+              src="assets/images/Browser.png"
+              alt="Booking Dashboard Preview"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 START -->
+    <section class="section-2">
+      <div class="white-container">
+        <!-- TOMBOL TAB -->
+        <!-- Mobile Tab Header -->
+        <div class="mobile-tab-header">
+          <div class="mobile-active-tab" id="mobileActiveTab"></div>
+          <div class="tab-arrows">
+            <button class="arrow-btn prev" id="prevBtn">
+              <img src="assets/icons/kiri.png" alt="Previous" />
+            </button>
+            <button class="arrow-btn next" id="nextBtn">
+              <img src="assets/icons/kanan.png" alt="Next" />
+            </button>
+          </div>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-tab="manage">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M26 5H6C5.44772 5 5 5.44772 5 6V26C5 26.5523 5.44772 27 6 27H26C26.5523 27 27 26.5523 27 26V6C27 5.44772 26.5523 5 26 5Z"
+                stroke="currentcolor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M22 3V7"
+                stroke="currentcolor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M10 3V7"
+                stroke="currentcolor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M5 11H27"
+                stroke="currentcolor "
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Manage Bookings
+          </button>
+
+          <button class="tab" data-tab="organise">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M26 18H6C5.44772 18 5 18.4477 5 19V24C5 24.5523 5.44772 25 6 25H26C26.5523 25 27 24.5523 27 24V19C27 18.4477 26.5523 18 26 18Z"
+                stroke="currentcolor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M26 7H6C5.44772 7 5 7.44772 5 8V13C5 13.5523 5.44772 14 6 14H26C26.5523 14 27 13.5523 27 13V8C27 7.44772 26.5523 7 26 7Z"
+                stroke="currentcolor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            Organise Services
+          </button>
+
+          <button class="tab" data-tab="analytics">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M28.5 26H3.5"
+                stroke="currentcolor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12.5 26V11H19.5"
+                stroke="currentcolor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M26.5 5H19.5V26H26.5V5Z"
+                stroke="currentcolor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M5.5 26V17H12.5"
+                stroke="currentcolor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Business Analytics
+          </button>
+
+          <button class="tab" data-tab="payment">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M5 8V24C5 24.5304 5.21071 25.0391 5.58579 25.4142C5.96086 25.7893 6.46957 26 7 26H27C27.2652 26 27.5196 25.8946 27.7071 25.7071C27.8946 25.5196 28 25.2652 28 25V11C28 10.7348 27.8946 10.4804 27.7071 10.2929C27.5196 10.1054 27.2652 10 27 10H7C6.46957 10 5.96086 9.78929 5.58579 9.41421C5.21071 9.03914 5 8.53043 5 8ZM5 8C5 7.46957 5.21071 6.96086 5.58579 6.58579C5.96086 6.21071 6.46957 6 7 6H24"
+                stroke="currentcolor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M22.5 19.25C23.1904 19.25 23.75 18.6904 23.75 18C23.75 17.3096 23.1904 16.75 22.5 16.75C21.8096 16.75 21.25 17.3096 21.25 18C21.25 18.6904 21.8096 19.25 22.5 19.25Z"
+                fill="currentColor"
+              />
+            </svg>
+
+            Receive Payments
+          </button>
+        </div>
+
+        <div class="tab-content">
+          <!-- Manage Bookings -->
+          <div id="content-manage" class="tab-pane active-pane">
+            <div class="content-wrapper">
+              <div class="content-image">
+                <img
+                  src="assets/images/slide-kedua (1).png"
+                  alt="Manage Bookings"
+                />
+              </div>
+              <div class="content-text">
+                <h3>Manage all your bookings in one place.</h3>
+                <p class="desc">
+                  With the option to view and manage your staffs bookings too!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Organise Services -->
+          <div id="content-organise" class="tab-pane">
+            <div class="content-wrapper">
+              <div class="content-image">
+                <img
+                  src="assets/images/slide-kedua (2).png"
+                  alt="Organise Services"
+                />
+              </div>
+              <div class="content-text">
+                <h3>Organise all of your services easily.</h3>
+                <p class="desc">
+                  Make adjustments to your services anytime and allow your
+                  customers to make bookings 24/7.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Business Analytics -->
+          <div id="content-analytics" class="tab-pane">
+            <div class="content-wrapper">
+              <div class="content-image">
+                <img
+                  src="assets/images/slide-kedua (3).png"
+                  alt="Business Analytics"
+                />
+              </div>
+              <div class="content-text">
+                <h3>Get up to date analytics on your business.</h3>
+                <p class="desc">
+                  See upcoming bookings, cashflow summaries + more...
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Receive Payments -->
+          <div id="content-payment" class="tab-pane">
+            <div class="content-wrapper">
+              <div class="content-image">
+                <img
+                  src="assets/images/slide-kedua (4).png"
+                  alt="Receive Payments"
+                />
+              </div>
+              <div class="content-text">
+                <h3>Easily withdraw your balance income.</h3>
+                <p class="desc">
+                  See upcoming bookings, cashflow summaries + more...
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION 2 END -->
+
+    <!-- SECTION 3 START -->
+    <section class="section-3">
+      <div class="judul-3">
+        <h4>The complete booking solution</h4>
+        <h5>Pick a business type to get started for free</h5>
+      </div>
+
+      <div class="services-grid">
+        <div class="services-card">
+          <div class="icon-wrap">
+            <img
+              src="assets/icons/Service.png"
+              alt="Hair Salon"
+              class="service-icon"
+            />
+          </div>
+          <span>Hair Salon</span>
+        </div>
+
+        <div class="services-card">
+          <div class="icon-wrap">
+            <img
+              src="assets/icons/Service-1.png"
+              alt="Nail Salon"
+              class="service-icon"
+            />
+          </div>
+          <span>Nail Salon</span>
+        </div>
+
+        <div class="services-card">
+          <div class="icon-wrap">
+            <img
+              src="assets/icons/Service-2.png"
+              alt="Waxing Salon"
+              class="service-icon"
+            />
+          </div>
+          <span>Waxing Salon</span>
+        </div>
+
+        <div class="services-card">
+          <div class="icon-wrap">
+            <img
+              src="assets/icons/Service-3.png"
+              alt="Beauty Salon"
+              class="service-icon"
+            />
+          </div>
+          <span>Beauty Salon</span>
+        </div>
+
+        <div class="services-card">
+          <div class="icon-wrap">
+            <img
+              src="assets/icons/Service-4.png"
+              alt="Barbershop"
+              class="service-icon"
+            />
+          </div>
+          <span>Barbershop</span>
+        </div>
+
+        <div class="services-card">
+          <div class="icon-wrap">
+            <img
+              src="assets/icons/Service-5.png"
+              alt="Eyebrows & Lashes"
+              class="service-icon"
+            />
+          </div>
+          <span>Eyebrows &amp; Lashes</span>
+        </div>
+
+        <div class="services-card">
+          <div class="icon-wrap">
+            <img
+              src="assets/icons/Service-6.png"
+              alt="Massage"
+              class="service-icon"
+            />
+          </div>
+          <span>Massage</span>
+        </div>
+
+        <div class="services-card">
+          <div class="icon-wrap">
+            <img
+              src="assets/icons/Service-7.png"
+              alt="Personal Trainer"
+              class="service-icon"
+            />
+          </div>
+          <span>Personal Trainer</span>
+        </div>
+
+        <div class="services-card">
+          <div class="icon-wrap">
+            <img
+              src="assets/icons/Service-8.png"
+              alt="Aesthetics"
+              class="service-icon"
+            />
+          </div>
+          <span>Aesthetics</span>
+        </div>
+
+        <div class="services-card">
+          <div class="icon-wrap">
+            <img
+              src="assets/icons/Service-9.png"
+              alt="Spa"
+              class="service-icon"
+            />
+          </div>
+          <span>Spa</span>
+        </div>
+
+        <div class="services-card">
+          <div class="icon-wrap">
+            <img
+              src="assets/icons/Service-10.png"
+              alt="Therapy"
+              class="service-icon"
+            />
+          </div>
+          <span>Therapy</span>
+        </div>
+
+        <div class="services-card">
+          <div class="icon-wrap">
+            <img
+              src="assets/icons/blood%201.png"
+              alt="Tanning Studio"
+              class="service-icon"
+            />
+          </div>
+          <span>Tanning Studio</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="section-4">
+      <div class="container-section4">
+        <div class="teks-section-4">
+          <span class="marketplace-badge">MARKETPLACE</span>
+          <h2>
+            Expand Your Reach <br />
+            & Find New Clients
+          </h2>
+          <p>List your business on our marketplace to attract new customers.</p>
+          <div class="business-list">
+            <i class="fas fa-check-circle"></i>
+            <span>You keep 100% of the profits</span>
+          </div>
+          <div class="business-list">
+            <i class="fas fa-check-circle"></i>
+            <span>Get booked while you sleep</span>
+          </div>
+          <div class="business-list">
+            <i class="fas fa-check-circle"></i>
+            <span>Build trust with verified customer reviews</span>
+          </div>
+        </div>
+        <div class="img-section-4">
+          <img src="assets/images/BrowserS4.png" alt="Marketplace" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 START -->
+    <section class="section-5">
+      <div class="container-section5">
+        <h2>Optional paid features</h2>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- CARD 1 -->
+        <article class="feature-card">
+          <div class="visual visual-payment">
+            <img src="assets/images/Section-5 (1).png" alt="" />
+          </div>
+
+          <div class="content">
+            <h3 class="title blue">Payment processing</h3>
+            <p class="desc">Low credit card processing with no hidden fees</p>
+
+            <div class="price">1.5% + 50p</div>
+            <p class="subdesc">One fee per transaction, online and in-store</p>
+          </div>
+        </article>
+
+        <!-- CARD 2 -->
+        <article class="feature-card">
+          <div class="visual visual-marketing">
+            <img src="assets/images/Section-5 (2).png" alt="" />
+          </div>
+
+          <div class="content">
+            <h3 class="title blue">Blast marketing</h3>
+            <p class="desc">Send promotional texts and emails to clients</p>
+
+            <div class="price">£0.05 / text + £0.02 / email</div>
+            <p class="subdesc">
+              Calculated based on the number of text messages or emails you
+              choose to send
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- SECTION 5 END -->
+
+    <!-- SECTION 6 START -->
+    <section class="faq-section">
+      <div class="content-section6">
+        <h2 class="faq-title">Frequently Asked Questions</h2>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-header">
+              <h3>Is Kyue FREE to use?</h3>
+              <span class="faq-icon">—</span>
+            </div>
+            <p>
+              Yes, the majority of features we offer are completely FREE to use.
+              Additionally, we do have a few
+              <span>optional paid features</span> you can also use too.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header">
+              <h3>Are you an app?</h3>
+              <span class="faq-icon">—</span>
+            </div>
+            <p>
+              We are a cloud-based system; you can access your account and
+              platform from anywhere. There is no need to download an app.
+              Simply go to <span>partners.kyue.app</span> and enter your login
+              credentials.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header">
+              <h3>Can I move my data from my old system?</h3>
+              <span class="faq-icon">—</span>
+            </div>
+            <p>
+              Yes and no. We can help you transfer important data from your old
+              system to your new Kyue platform. Currently, we can transfer your
+              client list and set up your platform for you for an easy and quick
+              start.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section class="section-cta">
+      <!-- HERO AREA -->
+      <div class="hero-area">
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="hero-scribble"></span>
+            <h1>
+              Everything your<br />
+              business needs, all in<br />
+              one place.
+            </h1>
+
+            <div class="hero-action">
+              <a href="#" class="btn-primary">Get Started</a>
+            </div>
+          </div>
+
+          <div class="hero-image">
+            <img src="assets/images/Apk_review.png" alt="Kyue App Preview" />
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM AREA -->
+      <div class="bottom-area">
+        <div class="brand-block">
+          <div class="brand-mark">
+            <img src="assets/images/Logo.png" alt="Kyue Logo" />
+            <p class="tagline">Making your booking easy</p>
+
+            <div class="social-icons">
+              <!-- FACEBOOK START -->
+              <svg
+                width="40"
+                height="40"
+                viewBox="0 0 40 40"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M24.8941 21.3023L25.464 17.6812H21.9533V15.3275C21.9533 14.3373 22.4434 13.3698 24.0107 13.3698H25.6293V10.2863C24.6867 10.136 23.7343 10.0546 22.7797 10.043C19.8902 10.043 18.0037 11.78 18.0037 14.9201V17.6812H14.8008V21.3023H18.0037V30.0607H21.9533V21.3023H24.8941Z"
+                  fill="#162238"
+                />
+              </svg>
+              <!-- FACEBOOK END -->
+              <!-- LINKEDIN START -->
+              <svg
+                width="40"
+                height="40"
+                viewBox="0 0 40 40"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M15.3984 28.1052V17.3H11.8101V28.1052H15.3988H15.3984ZM13.605 15.825C14.8561 15.825 15.6349 14.9953 15.6349 13.9584C15.6115 12.8979 14.8561 12.0913 13.6288 12.0913C12.4007 12.0913 11.5986 12.8979 11.5986 13.9583C11.5986 14.9952 12.3772 15.8249 13.5815 15.8249H13.6047L13.605 15.825ZM17.3846 28.1052H20.9726V22.0717C20.9726 21.7492 20.996 21.4259 21.0908 21.1955C21.3501 20.55 21.9405 19.8819 22.9319 19.8819C24.23 19.8819 24.7496 20.8726 24.7496 22.3253V28.1052H28.3375V21.9098C28.3375 18.5911 26.5675 17.0467 24.2068 17.0467C22.2713 17.0467 21.4212 18.1294 20.949 18.8669H20.9729V17.3004H17.3848C17.4316 18.314 17.3845 28.1055 17.3845 28.1055L17.3846 28.1052Z"
+                  fill="#162238"
+                />
+              </svg>
+              <!-- LINKEDIN END -->
+              <!-- INSTAGRAM START -->
+              <svg
+                width="40"
+                height="40"
+                viewBox="0 0 40 40"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M16.6712 20.0514C16.6712 18.2089 18.164 16.7148 20.006 16.7148C21.848 16.7148 23.3416 18.2089 23.3416 20.0514C23.3416 21.8939 21.848 23.3879 20.006 23.3879C18.164 23.3879 16.6712 21.8939 16.6712 20.0514ZM14.868 20.0514C14.868 22.8899 17.1683 25.1908 20.006 25.1908C22.8437 25.1908 25.144 22.8899 25.144 20.0514C25.144 17.2128 22.8437 14.9119 20.006 14.9119C17.1683 14.9119 14.868 17.2128 14.868 20.0514ZM24.1466 14.7081C24.1465 14.9457 24.2169 15.1779 24.3487 15.3755C24.4806 15.5731 24.6681 15.7271 24.8874 15.8181C25.1068 15.9091 25.3482 15.933 25.5811 15.8867C25.8141 15.8405 26.0281 15.7262 26.1961 15.5582C26.364 15.3903 26.4785 15.1764 26.5249 14.9434C26.5713 14.7104 26.5477 14.4689 26.4569 14.2494C26.3661 14.0299 26.2122 13.8423 26.0148 13.7102C25.8174 13.5782 25.5853 13.5077 25.3478 13.5076H25.3474C25.029 13.5077 24.7238 13.6342 24.4987 13.8593C24.2735 14.0844 24.1469 14.3897 24.1466 14.7081ZM15.9636 28.1984C14.988 28.1539 14.4578 27.9914 14.1054 27.8541C13.6383 27.6721 13.3049 27.4555 12.9545 27.1054C12.604 26.7553 12.3871 26.4222 12.206 25.9549C12.0687 25.6026 11.9062 25.0721 11.8618 24.0962C11.8133 23.0412 11.8036 22.7243 11.8036 20.0514C11.8036 17.3786 11.8141 17.0626 11.8618 16.0067C11.9063 15.0308 12.07 14.5013 12.206 14.148C12.3879 13.6807 12.6045 13.3473 12.9545 12.9967C13.3045 12.6462 13.6375 12.4292 14.1054 12.248C14.4576 12.1106 14.988 11.9481 15.9636 11.9037C17.0183 11.8552 17.3351 11.8455 20.006 11.8455C22.6769 11.8455 22.994 11.856 24.0496 11.9037C25.0252 11.9482 25.5545 12.1119 25.9078 12.248C26.3749 12.4292 26.7083 12.6466 27.0587 12.9967C27.4092 13.3468 27.6253 13.6807 27.8072 14.148C27.9445 14.5003 28.107 15.0308 28.1514 16.0067C28.1999 17.0626 28.2096 17.3786 28.2096 20.0514C28.2096 22.7243 28.1999 23.0403 28.1514 24.0962C28.1069 25.0721 27.9436 25.6025 27.8072 25.9549C27.6253 26.4222 27.4087 26.7556 27.0587 27.1054C26.7087 27.4551 26.3749 27.6721 25.9078 27.8541C25.5556 27.9915 25.0252 28.154 24.0496 28.1984C22.9949 28.2469 22.6781 28.2566 20.006 28.2566C17.3339 28.2566 17.018 28.2469 15.9636 28.1984ZM15.8807 10.1031C14.8155 10.1516 14.0877 10.3206 13.452 10.568C12.7937 10.8235 12.2364 11.1663 11.6795 11.7225C11.1226 12.2786 10.7808 12.837 10.5254 13.4955C10.278 14.1317 10.1091 14.8594 10.0606 15.9249C10.0113 16.9921 10 17.3333 10 20.0514C10 22.7695 10.0113 23.1106 10.0606 24.1778C10.1091 25.2434 10.278 25.971 10.5254 26.6073C10.7808 27.2654 11.1227 27.8244 11.6795 28.3803C12.2363 28.9362 12.7937 29.2785 13.452 29.5348C14.0889 29.7822 14.8155 29.9511 15.8807 29.9996C16.9482 30.0482 17.2887 30.0603 20.006 30.0603C22.7233 30.0603 23.0644 30.049 24.1313 29.9996C25.1966 29.9511 25.9239 29.7822 26.56 29.5348C27.2179 29.2785 27.7756 28.9365 28.3325 28.3803C28.8894 27.8241 29.2305 27.2654 29.4866 26.6073C29.734 25.971 29.9037 25.2433 29.9514 24.1778C29.9999 23.1098 30.0112 22.7695 30.0112 20.0514C30.0112 17.3333 29.9999 16.9921 29.9514 15.9249C29.9029 14.8593 29.734 14.1313 29.4866 13.4955C29.2305 12.8374 28.8885 12.2795 28.3325 11.7225C27.7765 11.1654 27.2179 10.8235 26.5608 10.568C25.9239 10.3206 25.1965 10.1508 24.1321 10.1031C23.0652 10.0546 22.7241 10.0425 20.0068 10.0425C17.2895 10.0425 16.9482 10.0538 15.8807 10.1031Z"
+                  fill="#162238"
+                />
+                <path
+                  d="M16.6712 20.0514C16.6712 18.2089 18.164 16.7148 20.006 16.7148C21.848 16.7148 23.3416 18.2089 23.3416 20.0514C23.3416 21.8939 21.848 23.3879 20.006 23.3879C18.164 23.3879 16.6712 21.8939 16.6712 20.0514ZM14.868 20.0514C14.868 22.8899 17.1683 25.1908 20.006 25.1908C22.8437 25.1908 25.144 22.8899 25.144 20.0514C25.144 17.2128 22.8437 14.9119 20.006 14.9119C17.1683 14.9119 14.868 17.2128 14.868 20.0514ZM24.1466 14.7081C24.1465 14.9457 24.2169 15.1779 24.3487 15.3755C24.4806 15.5731 24.6681 15.7271 24.8874 15.8181C25.1068 15.9091 25.3482 15.933 25.5811 15.8867C25.8141 15.8405 26.0281 15.7262 26.1961 15.5582C26.364 15.3903 26.4785 15.1764 26.5249 14.9434C26.5713 14.7104 26.5477 14.4689 26.4569 14.2494C26.3661 14.0299 26.2122 13.8423 26.0148 13.7102C25.8174 13.5782 25.5853 13.5077 25.3478 13.5076H25.3474C25.029 13.5077 24.7238 13.6342 24.4987 13.8593C24.2735 14.0844 24.1469 14.3897 24.1466 14.7081ZM15.9636 28.1984C14.988 28.1539 14.4578 27.9914 14.1054 27.8541C13.6383 27.6721 13.3049 27.4555 12.9545 27.1054C12.604 26.7553 12.3871 26.4222 12.206 25.9549C12.0687 25.6026 11.9062 25.0721 11.8618 24.0962C11.8133 23.0412 11.8036 22.7243 11.8036 20.0514C11.8036 17.3786 11.8141 17.0626 11.8618 16.0067C11.9063 15.0308 12.07 14.5013 12.206 14.148C12.3879 13.6807 12.6045 13.3473 12.9545 12.9967C13.3045 12.6462 13.6375 12.4292 14.1054 12.248C14.4576 12.1106 14.988 11.9481 15.9636 11.9037C17.0183 11.8552 17.3351 11.8455 20.006 11.8455C22.6769 11.8455 22.994 11.856 24.0496 11.9037C25.0252 11.9482 25.5545 12.1119 25.9078 12.248C26.3749 12.4292 26.7083 12.6466 27.0587 12.9967C27.4092 13.3468 27.6253 13.6807 27.8072 14.148C27.9445 14.5003 28.107 15.0308 28.1514 16.0067C28.1999 17.0626 28.2096 17.3786 28.2096 20.0514C28.2096 22.7243 28.1999 23.0403 28.1514 24.0962C28.1069 25.0721 27.9436 25.6025 27.8072 25.9549C27.6253 26.4222 27.4087 26.7556 27.0587 27.1054C26.7087 27.4551 26.3749 27.6721 25.9078 27.8541C25.5556 27.9915 25.0252 28.154 24.0496 28.1984C22.9949 28.2469 22.6781 28.2566 20.006 28.2566C17.3339 28.2566 17.018 28.2469 15.9636 28.1984ZM15.8807 10.1031C14.8155 10.1516 14.0877 10.3206 13.452 10.568C12.7937 10.8235 12.2364 11.1663 11.6795 11.7225C11.1226 12.2786 10.7808 12.837 10.5254 13.4955C10.278 14.1317 10.1091 14.8594 10.0606 15.9249C10.0113 16.9921 10 17.3333 10 20.0514C10 22.7695 10.0113 23.1106 10.0606 24.1778C10.1091 25.2434 10.278 25.971 10.5254 26.6073C10.7808 27.2654 11.1227 27.8244 11.6795 28.3803C12.2363 28.9362 12.7937 29.2785 13.452 29.5348C14.0889 29.7822 14.8155 29.9511 15.8807 29.9996C16.9482 30.0482 17.2887 30.0603 20.006 30.0603C22.7233 30.0603 23.0644 30.049 24.1313 29.9996C25.1966 29.9511 25.9239 29.7822 26.56 29.5348C27.2179 29.2785 27.7756 28.9365 28.3325 28.3803C28.8894 27.8241 29.2305 27.2654 29.4866 26.6073C29.734 25.971 29.9037 25.2433 29.9514 24.1778C29.9999 23.1098 30.0112 22.7695 30.0112 20.0514C30.0112 17.3333 29.9999 16.9921 29.9514 15.9249C29.9029 14.8593 29.734 14.1313 29.4866 13.4955C29.2305 12.8374 28.8885 12.2795 28.3325 11.7225C27.7765 11.1654 27.2179 10.8235 26.5608 10.568C25.9239 10.3206 25.1965 10.1508 24.1321 10.1031C23.0652 10.0546 22.7241 10.0425 20.0068 10.0425C17.2895 10.0425 16.9482 10.0538 15.8807 10.1031Z"
+                  fill="#162238"
+                />
+              </svg>
+              <!-- INSTAGRAM END -->
+              <!-- TWITTER START -->
+              <svg
+                width="40"
+                height="40"
+                viewBox="0 0 40 40"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M29.9274 13.6672C29.2669 13.9517 28.5726 14.1498 27.8615 14.2566C28.1939 14.1996 28.6831 13.6006 28.8778 13.3582C29.1736 12.9926 29.3991 12.5751 29.5427 12.1271C29.5427 12.0938 29.5759 12.0463 29.5427 12.0225C29.5259 12.0134 29.5072 12.0086 29.4881 12.0086C29.469 12.0086 29.4502 12.0134 29.4335 12.0225C28.6613 12.441 27.8396 12.7604 26.9877 12.9732C26.958 12.9823 26.9264 12.9831 26.8962 12.9756C26.8661 12.968 26.8386 12.9524 26.8167 12.9304C26.7504 12.8514 26.679 12.7768 26.603 12.707C26.2555 12.3954 25.8613 12.1404 25.4347 11.9512C24.8589 11.7148 24.2369 11.6124 23.6158 11.6518C23.0131 11.6899 22.4247 11.8517 21.8871 12.1271C21.3578 12.4175 20.8925 12.812 20.5194 13.2869C20.1268 13.7757 19.8435 14.343 19.6883 14.9506C19.5603 15.5285 19.5458 16.1259 19.6455 16.7093C19.6455 16.8092 19.6455 16.8234 19.56 16.8092C16.1739 16.3101 13.3957 15.1075 11.1256 12.5264C11.0259 12.4123 10.9736 12.4123 10.8929 12.5264C9.90509 14.0284 10.3847 16.4051 11.6195 17.5792C11.7857 17.7361 11.9567 17.8882 12.1372 18.0308C11.571 17.9905 11.0187 17.837 10.513 17.5792C10.418 17.5174 10.3658 17.5507 10.361 17.6648C10.3475 17.8229 10.3475 17.9819 10.361 18.1401C10.4601 18.8981 10.7585 19.6161 11.2258 20.2207C11.6931 20.8254 12.3124 21.295 13.0205 21.5815C13.1931 21.6555 13.373 21.7113 13.5572 21.7479C13.0331 21.8511 12.4955 21.8672 11.9662 21.7954C11.8522 21.7716 11.8095 21.8334 11.8522 21.9428C12.5503 23.8441 14.0653 24.424 15.1766 24.7472C15.3286 24.771 15.4806 24.771 15.6515 24.809C15.6515 24.809 15.6515 24.809 15.623 24.8375C15.2953 25.4365 13.9703 25.8405 13.3624 26.0496C12.2529 26.4485 11.0699 26.601 9.89559 26.4965C9.71037 26.4679 9.66763 26.4727 9.62014 26.4965C9.57265 26.5202 9.62014 26.5725 9.67238 26.62C9.90984 26.7769 10.1473 26.9148 10.3942 27.0478C11.1294 27.4492 11.9067 27.768 12.7118 27.9985C16.8815 29.1488 21.5737 28.3027 24.7033 25.1893C27.1634 22.7461 28.0277 19.376 28.0277 16.0011C28.0277 15.8727 28.1844 15.7967 28.2747 15.7301C28.8971 15.2448 29.4458 14.6716 29.9036 14.0284C29.9829 13.9326 30.0236 13.8105 30.0176 13.6862C30.0176 13.6149 30.0176 13.6292 29.9274 13.6672Z"
+                  fill="#162238"
+                />
+              </svg>
+              <!-- TWITTER END -->
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer-bar">
+          <p>© 2024 Kyue. All Rights Reserved</p>
+          <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const tabs = document.querySelectorAll(".tab");
+        const panes = {
+          manage: "content-manage",
+          organise: "content-organise",
+          analytics: "content-analytics",
+          payment: "content-payment",
+        };
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", function () {
+            // Hapus active dari semua tab
+            tabs.forEach((t) => t.classList.remove("active"));
+            this.classList.add("active");
+
+            // Sembunyikan semua pane
+            Object.values(panes).forEach((id) => {
+              document.getElementById(id).classList.remove("active-pane");
+            });
+
+            // Tampilkan pane yang sesuai
+            const tabKey = this.getAttribute("data-tab");
+            const paneId = panes[tabKey];
+            if (paneId) {
+              document.getElementById(paneId).classList.add("active-pane");
+            }
+          });
+        });
+      });
+    </script>
+
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.getElementById("navLinks");
+
+      hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+    </script>
+  </body>
+</html>
